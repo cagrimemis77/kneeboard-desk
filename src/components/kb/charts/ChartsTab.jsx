@@ -2,7 +2,6 @@ import { useState } from "react";
 import { uid } from "@/lib/store";
 import ChartLookup from "./ChartLookup";
 import ChartBookmarks from "./ChartBookmarks";
-import PdfViewer from "./PdfViewer";
 
 export default function ChartsTab({ state, setState }) {
   const charts = state.charts;
@@ -32,15 +31,6 @@ export default function ChartsTab({ state, setState }) {
         <ChartLookup icao={charts.icao} setIcao={(icao) => setCharts((c) => ({ ...c, icao }))} onView={openDoc} onBookmark={addBookmark} />
         <ChartBookmarks bookmarks={charts.bookmarks} icao={charts.icao} onAdd={addBookmark} onDelete={(id) => setCharts((c) => ({ ...c, bookmarks: c.bookmarks.filter((b) => b.id !== id) }))} onView={openDoc} />
       </div>
-      <PdfViewer
-        docs={docs}
-        activeId={activeId}
-        setActiveId={setActiveId}
-        onOpen={openDoc}
-        onClose={closeDoc}
-        notesFor={(key) => state.chartNotes?.[key] || {}}
-        setNotes={(key, fn) => setState((s) => ({ ...s, chartNotes: { ...s.chartNotes, [key]: fn(s.chartNotes?.[key] || {}) } }))}
-      />
     </div>
   );
 }
