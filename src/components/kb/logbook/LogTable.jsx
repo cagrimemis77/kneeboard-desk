@@ -11,15 +11,15 @@ const FILTERS = [
 
 const COLS = [
   { label: "Tarih", key: "date", first: "desc" },
-  { label: "Rota" },
+  { label: "Rota", key: "rota" },
   { label: "Kalkış", key: "depTime" },
   { label: "İniş", key: "arrTime" },
-  { label: "Tip" },
+  { label: "Tip", key: "type" },
   { label: "Süre", key: "duration", first: "desc" },
   { label: "İniş", key: "fpm", first: "asc" },
   { label: "Yakıt", key: "fuel", first: "desc" },
-  { label: "Notlar" },
-  { label: "" },
+  { label: "Notlar", key: "notes" },
+  { label: "", key: "actions" },
 ];
 const sortVal = (l, k) => (k === "date" ? l.date || "" : k === "fpm" ? Math.abs(Number(l.fpm)) : (k === "depTime" || k === "arrTime" ? l[k] || "" : Number(l[k]) || 0));
 
@@ -58,7 +58,7 @@ export default function LogTable({ logs, settings, onDelete, onEdit, editingId }
           <thead>
             <tr className="border-b border-[#1E293B] text-left">
               {COLS.map((c) => (
-                <th key={c.label} className="kb-label px-2 py-1 font-normal">
+                <th key={c.key} className="kb-label px-2 py-1 font-normal">
                   {c.key ? (
                     <button onClick={() => toggleSort(c)} data-testid={`logbook-sort-${c.key}`} title={c.key === "fpm" ? "İniş hızına göre sırala (yumuşaktan serte)" : `${c.label} sütununa göre sırala`} className={`flex min-h-[44px] items-center gap-1 rounded px-2 uppercase tracking-[0.18em] transition-colors hover:text-slate-200 ${sort.key === c.key ? "text-sky-400" : ""}`}>
                       {c.label}
@@ -98,9 +98,14 @@ export default function LogTable({ logs, settings, onDelete, onEdit, editingId }
           </tbody>
         </table>
         {rows.length === 0 && (
-          <div className="flex flex-col items-center gap-2 py-14 text-slate-500" data-testid="logbook-empty">
-            <BookOpen size={28} />
-            {logs.length ? "Filtreye uyan kayıt yok." : "Henüz kayıt yok. Soldaki formdan ilk uçuşunuzu ekleyin."}
+          <div className="flex flex-col items-center gap-3 py-16 text-slate-500" data-testid="logbook-empty">
+            <BookOpen size={32} className="opacity-50" />
+            <p className="text-sm font-medium text-slate-400">
+              {logs.length ? "Filtreye uyan kayıt yok." : "Henüz kayıt yok."}
+            </p>
+            {logs.length === 0 && (
+              <p className="text-xs text-slate-500">Soldaki formdan ilk uçuşunuzu ekleyin.</p>
+            )}
           </div>
         )}
       </div>
